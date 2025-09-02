@@ -1,0 +1,19 @@
+<!-- templates/edit_student.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Edit Student</h2>
+    <form method="POST" class="form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" value="{{ student.student_name }}" required>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" value="{{ student.age }}" min="0">
+
+        <label for="place">Place:</label>
+        <input type="text" id="place" name="place" value="{{ student.place }}">
+
+        <button type="submit" class="btn">Update Student</button>
+    </form>
+{% endblock %}

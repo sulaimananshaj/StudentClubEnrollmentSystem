@@ -1,0 +1,26 @@
+<!-- templates/add_enrollment.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Add New Enrollment</h2>
+    <form method="POST" class="form">
+        <label for="student_id">Student:</label>
+        <select id="student_id" name="student_id" required>
+            <option value="">Select Student</option>
+            {% for student in students %}
+                <option value="{{ student.student_id }}">{{ student.student_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="club_id">Club:</label>
+        <select id="club_id" name="club_id" required>
+            <option value="">Select Club</option>
+            {% for club in clubs %}
+                <option value="{{ club.club_id }}">{{ club.club_name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Add Enrollment</button>
+    </form>
+{% endblock %}

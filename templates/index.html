@@ -1,0 +1,9 @@
+<!-- templates/index.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Welcome to the Student Club Enrollment System</h2>
+    <p>Manage students, clubs, and enrollments with ease.</p>
+    <img src="{{ url_for('static', filename='images/home_banner.jpg') }}" alt="Home Banner" class="home-banner">
+{% endblock %}

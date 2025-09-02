@@ -1,0 +1,28 @@
+<!-- templates/edit_enrollment.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Edit Enrollment</h2>
+    <form method="POST" class="form">
+        <label for="student_id">Student:</label>
+        <select id="student_id" name="student_id" required>
+            {% for student in students %}
+                <option value="{{ student.student_id }}" {% if student.student_id == enrollment.student_id %}selected{% endif %}>
+                    {{ student.student_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="club_id">Club:</label>
+        <select id="club_id" name="club_id" required>
+            {% for club in clubs %}
+                <option value="{{ club.club_id }}" {% if club.club_id == enrollment.club_id %}selected{% endif %}>
+                    {{ club.club_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Update Enrollment</button>
+    </form>
+{% endblock %}

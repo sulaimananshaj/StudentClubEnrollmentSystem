@@ -1,0 +1,13 @@
+<!-- templates/edit_club.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Edit Club</h2>
+    <form method="POST" class="form">
+        <label for="name">Club Name:</label>
+        <input type="text" id="name" name="name" value="{{ club.club_name }}" required>
+
+        <button type="submit" class="btn">Update Club</button>
+    </form>
+{% endblock %}
